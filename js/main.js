@@ -1,4 +1,32 @@
 $(function () {
+    // Waline 评论区：在 #waline 上挂载评论组件。
+    // 单独封装是为了同时兼容「首次整页加载」和「pjax 局部刷新」两种场景。
+    window.mountWaline = function () {
+        var el = document.getElementById('waline');
+        if (!el || !window.Waline || el.getAttribute('data-mounted')) return;
+        el.setAttribute('data-mounted', '1');
+        var ds = el.dataset;
+        Waline.init({
+            el: el,
+            serverURL: ds.serverUrl,
+            lang: ds.lang || 'en',
+            meta: ['nick', 'mail', 'link'],                 // 昵称 / 邮箱 / 网站，和 wpDiscuz 一致
+            requiredMeta: ds.requiredMeta ? ds.requiredMeta.split(',').filter(Boolean) : [],
+            pageSize: parseInt(ds.pageSize, 10) || 10,
+            wordLimit: parseInt(ds.wordLimit, 10) || 0,
+            pageview: false,
+            reaction: true,                                // 文章表情反应
+            imageUploader: false,                          // 评论内不传图
+            search: false,
+            turnstileKey: ds.turnstileKey || undefined,    // Cloudflare Turnstile（服务端同步配置）
+            dark: false,
+            locale: {
+                placeholder: { nick: 'Name*', mail: 'Email*', link: 'Website' }
+            }
+        });
+    };
+    window.addEventListener('load', window.mountWaline);
+
     // resize window
     $(window).resize(function () {
         if ($(window).width() < 1280 && $(window).width()>540) {
@@ -73,6 +101,7 @@ $(function () {
             }, 700);
         },
         'pjax:end': function() {
+            window.mountWaline();
             if ($(".header_wrap").hasClass("menus-open")) {
                 $(".header_wrap").removeClass("menus-open").addClass("menus-close")
             }

@@ -89,6 +89,35 @@
   margin-bottom: 1.5rem;
   color: #333;
 }
+.waline-container {
+  --waline-font-size: 1.55rem;
+  --waline-white: #fff;
+  --waline-light-grey: #999;
+  --waline-dark-grey: #7a8288;
+  --waline-color: #494e52;
+  --waline-bg-color: #fff;
+  --waline-bg-color-light: #f8f8f8;
+  --waline-bg-color-hover: #f0f0f0;
+  --waline-border-color: #e0e0e0;
+  --waline-disable-bg-color: #f8f8f8;
+  --waline-disable-color: #bbb;
+  --waline-code-bg-color: #f8f8f8;
+  --waline-bq-color: #f0f0f0;
+  --waline-info-bg-color: #f0f0f0;
+  --waline-info-color: #7a8288;
+  --waline-info-font-size: 1.2rem;
+  --waline-badge-font-size: 1.1rem;
+  --waline-theme-color: #1353d7;
+  --waline-active-color: #096494;
+  --waline-avatar-size: 3.6rem;
+  --waline-m-avatar-size: 2.6rem;
+  --waline-box-shadow: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+.waline-container .wl-count {
+  color: #7a8288;
+  font-size: 1.4rem;
+}
 @media (min-width: 34em) {
   .post-meta {
     padding: 0 3.6rem;
